@@ -31,6 +31,7 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    serviceWorkers: 'block',
   },
 
   /* Configure projects for major browsers */
@@ -76,5 +77,6 @@ export default defineConfig({
     command: 'npm run start',
     url: 'http://localhost:4000',
     reuseExistingServer: !process.env.CI,
-  }
+    env: { BURGER_API_URL: 'https://norma.ffapi.ru/api' },
+  },
 });
