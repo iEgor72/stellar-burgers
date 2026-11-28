@@ -2,11 +2,16 @@ import { createSlice, nanoid, type PayloadAction } from '@reduxjs/toolkit';
 
 import { createOrder } from './order';
 
-import type { TIngredient, TConstructorState } from '@utils-types';
+import type { TConstructorState, TIngredient } from '@utils-types';
+
+const initialState: TConstructorState = {
+  bun: null,
+  ingredients: [],
+};
 
 const constructorSlice = createSlice({
   name: 'burgerConstructor',
-  initialState: { bun: null, ingredients: [] } as TConstructorState,
+  initialState,
   reducers: {
     addIngredient: {
       prepare: (ingredient: TIngredient) => ({
